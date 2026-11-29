@@ -44,7 +44,7 @@ Run it in Logisim: open `beag_harvard.circ`, right-click `Program_ROM` → *Load
 the `.mem` file, reset (Ctrl-R) and run the clock (Ctrl-K). Or from the command line:
 
 ```bash
-java -jar logisim-evolution-5.0.0-all.jar -t tty --load examples/hello.mem Program_ROM -- ../circuits/beag_harvard.circ
+java -jar logisim-evolution-ucd-5.0.10-all.jar -t tty --load examples/hello.mem Program_ROM -- ../circuits/beag_harvard.circ
 ```
 
 (For `beag_von_neumann.circ` leave out `Program_ROM`: its ROM has no label.) A BEAG program never
@@ -289,7 +289,7 @@ register would get an undefined value.
 
 ```bash
 python3 tests/run_tests.py                 # C programs, error messages, assembler
-python3 tests/run_tests.py --logisim logisim-evolution-5.0.0-all.jar    # also in Logisim
+python3 tests/run_tests.py --logisim logisim-evolution-ucd-5.0.10-all.jar    # also in Logisim
 python3 tests/run_tests.py --logisim JAR --circuit ../circuits/beag_von_neumann.circ
 python3 tests/run_tests.py --vn            # everything compiled for a von Neumann BEAG (data in ROM)
 python3 tests/run_tests.py --vn --logisim JAR --circuit ../circuits/beag_von_neumann.circ
@@ -318,6 +318,10 @@ Checked on 26 October 2026: all 53 tests pass in beagsim, both as they are (Harv
 Assignment 4 BEAG. The random-program test agreed with the computer's C compiler on about 1000
 programs, 150 of them built with `--vn` (except a few too big for the ROM). The memory-map tests run
 in beagsim only: they describe computers that have no Logisim circuit in the course.
+
+Run again on 29 November 2026 with Logisim-evolution-ucd 5.0.10: all 55 tests pass, and the 16 C test
+programs give the same output in Logisim on `beag_harvard.circ` and, built with `--vn`, on
+`beag_von_neumann.circ`.
 
 ## Notes
 

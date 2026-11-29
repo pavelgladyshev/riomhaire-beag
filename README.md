@@ -15,7 +15,7 @@ The computer is explained step by step in the video series
 
 | Folder | Contents |
 |---|---|
-| `circuits/` | The current circuits: `beag_harvard.circ` (separate program ROM, one clock cycle per instruction) and `beag_von_neumann.circ` (one memory for program and data, a fetch cycle and an execute cycle per instruction). Open with Logisim-evolution 5.0.0 or later. `beag_harvard_rom.circ` and `beag_von_neumann_rom.circ` are the same computers with the instruction decoder replaced by a control ROM: one 14-bit word of control signals per opcode. |
+| `circuits/` | The current circuits: `beag_harvard.circ` (separate program ROM, one clock cycle per instruction) and `beag_von_neumann.circ` (one memory for program and data, a fetch cycle and an execute cycle per instruction). Open with Logisim-evolution-ucd 5.0.10. `beag_harvard_rom.circ` and `beag_von_neumann_rom.circ` are the same computers with the instruction decoder replaced by a control ROM: one 14-bit word of control signals per opcode. |
 | `circuits/as-in-videos/` | The versions shown in the videos (Logisim-evolution 3.9.0), without `andn` and `xor`. Use these to follow the videos screen by screen. |
 | `examples/` | The four programs written in the videos, as assembly (`.asm`) and as ROM images (`.mem`). |
 | `isa/` | The instruction set with the control signals of every instruction (spreadsheet, as used in the videos on the instruction decoder). |
@@ -23,7 +23,8 @@ The computer is explained step by step in the video series
 
 ## Getting started
 
-1. Install Java and [Logisim-evolution 5.0.0](https://github.com/logisim-evolution/logisim-evolution/releases).
+1. Install Java and [Logisim-evolution-ucd 5.0.10](https://github.com/pavelgladyshev/logisim-evolution-ucd/releases):
+   from release v5.0.10, the file `logisim-evolution-ucd-5.0.10-all.jar`.
 2. Open `circuits/beag_harvard.circ`.
 3. Right-click the `Program_ROM` component, choose **Load Image...** and pick a file from `examples/`,
    for example `ex3_stars.mem`. (In `beag_von_neumann.circ` the program goes into the `ROM`.)
@@ -35,7 +36,7 @@ Programs can also be run from the command line, with the keyboard and display co
 terminal:
 
 ```bash
-java -jar logisim-evolution-5.0.0-all.jar -t tty --load examples/ex3_stars.mem Program_ROM -- circuits/beag_harvard.circ
+java -jar logisim-evolution-ucd-5.0.10-all.jar -t tty --load examples/ex3_stars.mem Program_ROM -- circuits/beag_harvard.circ
 ```
 
 (For `beag_von_neumann.circ` leave out `Program_ROM`. The program never stops by itself, so end it with
