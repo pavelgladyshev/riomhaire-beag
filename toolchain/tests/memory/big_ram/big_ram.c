@@ -1,4 +1,4 @@
-/* More RAM than the course's BEAG has: a 9000-word array, deep recursion and a large heap */
+/* More RAM than the published BEAG has: a 9000-word array, deep recursion and a large heap */
 #include <stdio.h>
 #include <stdlib.h>
 #include <beag.h>

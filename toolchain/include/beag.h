@@ -2,7 +2,7 @@
 #ifndef BEAG_H
 #define BEAG_H
 
-/* Memory-mapped input/output registers (see the memory map in lecture 5.2). Their addresses come
+/* Memory-mapped input/output registers (see "the memory map" in the toolchain's README.md). Their addresses come
    from the memory map (beag_memory.txt): beagcc defines __BEAG_DISPLAY__ and __BEAG_KEYBOARD__,
    and __BEAG_DEVICE_NAME__ for each 'device NAME ADDRESS' line. */
 #ifdef __BEAG_DISPLAY__

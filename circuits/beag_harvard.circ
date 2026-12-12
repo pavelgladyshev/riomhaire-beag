@@ -720,7 +720,7 @@ e4ff 6430 950a 1645 e60b 9530 1645 f6f8
     </comp>
     <comp lib="9" loc="(850,60)" name="Text">
       <a name="font" val="SansSerif bold 23"/>
-      <a name="text" val="Beag Computer (Harward Architecture)"/>
+      <a name="text" val="Beag Computer (Harvard Architecture)"/>
     </comp>
     <comp lib="9" loc="(995,205)" name="Text">
       <a name="text" val="ALU"/>

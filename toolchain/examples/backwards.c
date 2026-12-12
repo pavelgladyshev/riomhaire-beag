@@ -1,6 +1,6 @@
-/* backwards.c - programming example 4 of lecture 5.2 (the backwards printer), in C.
+/* backwards.c - the backwards printer (examples/ex4_backwards.asm of the repository), in C.
    Type a line and press Enter: the program prints it backwards. Compare the assembly that
-   beagcc makes (backwards.asm) with the one written by hand in the lecture. */
+   beagcc makes (backwards.asm) with the one written by hand. */
 #include <beag.h>
 
 int main(void)

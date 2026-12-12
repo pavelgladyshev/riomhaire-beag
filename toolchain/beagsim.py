@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""beagsim - instruction-level simulator of the BEAG computer (COMP20020, UCD).
+"""beagsim - instruction-level simulator of the BEAG computer.
 
-Runs a program the way the Week 10 Logisim circuits do, but much faster, so that programs
+Runs a program the way the Logisim circuits do, but much faster, so that programs
 (and the C compiler) can be tested from the command line.
 
 Usage:
@@ -156,7 +156,7 @@ class Beag:
         what = ('the program ROM, which the Harvard BEAG cannot read with lw' if addr in prog and not self.vn
                 else 'an address with nothing there in the memory map')
         self.stop_reason = (f'error at pc=0x{self.pc:04x}: lw from 0x{addr:04x}, {what} '
-                            f'(Logisim would give the register an undefined value)')
+                            f'(the circuits load 0 into the register)')
         self.error = True
         raise Halt()
 
@@ -317,15 +317,15 @@ def unescape_arg(s):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Simulator of the BEAG computer (COMP20020).')
+    ap = argparse.ArgumentParser(description='Simulator of the BEAG computer.')
     ap.add_argument('program', help='.mem image, .asm source or .c source')
     ap.add_argument('-i', '--input', default='', help=r'keyboard input, e.g. "42\n"')
     ap.add_argument('--input-file', help='keyboard input from a file')
     ap.add_argument('--stdin', action='store_true', help='keyboard input from this terminal, line by line')
     ap.add_argument('--vonneumann', '--vn', action='store_true', help='simulate a von Neumann BEAG '
-                                                                       '(beag_von_neumann.circ, the A4 BEAG)')
+                                                                       '(beag_von_neumann.circ)')
     ap.add_argument('--memory', help='the memory map of the computer (default: beag_memory.txt next to the '
-                                     'program, else the course\'s BEAG)')
+                                     'program, else that of the BEAG in circuits/)')
     ap.add_argument('--io', action='store_true', help='show what the program writes to (and reads from) '
                                                     'the devices of the memory map')
     ap.add_argument('--max-steps', type=int, default=20_000_000, help='instruction limit (default 20 million)')

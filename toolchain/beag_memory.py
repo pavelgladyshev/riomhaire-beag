@@ -2,7 +2,7 @@
 
 beagasm, beagcc and beagsim read it from a memory map file, given with --memory FILE or found
 as beag_memory.txt in the folder of the (first) source file; without one they use the map of the
-course's circuits (DEFAULT_TEXT). One statement per line, # starts a comment:
+circuits in circuits/ (DEFAULT_TEXT). One statement per line, # starts a comment:
 
     rom  program  0x0000  4K        the program; execution starts at address 0 after Reset
     ram  data     0x2000-0x2FFF     variables (also the heap and, by default, the stack)
@@ -24,14 +24,14 @@ import re
 DEFAULT_FILE = 'beag_memory.txt'
 
 DEFAULT_TEXT = """\
-# The memory of the BEAG computers of the course: beag_harvard.circ, beag_von_neumann.circ and
-# the Assignment 4 BEAG. Copy this file next to your program as beag_memory.txt and change it
+# The memory of the BEAG computers in circuits/: beag_harvard.circ and beag_von_neumann.circ.
+# Copy this file next to your program as beag_memory.txt and change it
 # to describe your own circuit.
 rom  program  0x0000  4K       # Program_ROM: 12 address bits
 ram  data     0x2000  4K       # Data_RAM: addresses 0x2000-0x2FFF
 display   0x4000
 keyboard  0x4001               # ready flag; the key code is at 0x4002
-organisation  harvard          # beag_von_neumann.circ and the A4 BEAG: vonneumann
+organisation  harvard          # beag_von_neumann.circ: vonneumann
 """
 
 

@@ -7,7 +7,7 @@ Tools for the BEAG computer (`../circuits/beag_harvard.circ` and
 |---|---|
 | `beagasm.py` | assembler and linker: `.asm` files → Logisim ROM image (`.mem`), listing, memory map |
 | `beagcc.py` | C compiler: `.c` (and `.asm`) files → `.mem`, with the assembly, listing and map; `--run` runs the result in the simulator |
-| `beagsim.py` | instruction-level simulator of the two Week 10 circuits (fast, for testing) |
+| `beagsim.py` | instruction-level simulator of the two circuits in `circuits/` (fast, for testing) |
 | `cc_lex.py`, `cc_parse.py`, `cc_gen.py` | the compiler's preprocessor, parser and code generator |
 | `beag_memory.py` | reads the memory map file (`beag_memory.txt`): where the ROM, RAM and devices are |
 | `include/`, `lib/` | the C library: headers and sources (compiled together with every program) |
@@ -20,7 +20,7 @@ There is nothing to build or install apart from Python:
 
 1. Check that Python 3.9 or later is there: `python3 --version` (macOS and Linux) or `py --version` (Windows). If
    not, install it from [python.org](https://www.python.org/downloads/) (on Windows, tick *Add python.exe to PATH*).
-2. Copy the whole `BEAG_toolchain` folder anywhere. Keep its files together: `beagcc.py` needs the `cc_*.py` files,
+2. Copy the whole `toolchain` folder anywhere. Keep its files together: `beagcc.py` needs the `cc_*.py` files,
    `beagasm.py`, `beagsim.py`, `include/` and `lib/` next to it.
 3. Run the tools with Python from that folder (on Windows write `py` instead of `python3`):
 
@@ -28,7 +28,7 @@ There is nothing to build or install apart from Python:
 python3 beagcc.py examples/hello.c --run
 ```
 
-   From another folder, give the path: `python3 ~/BEAG_toolchain/beagcc.py prog.c`. To check the installation,
+   From another folder, give the path: `python3 ~/toolchain/beagcc.py prog.c`. To check the installation,
    `python3 tests/run_tests.py` runs the tests (the expected outputs of some of them were made on macOS, but they
    are stored in the folder, so the tests need no C compiler).
 
@@ -53,7 +53,7 @@ tty mode, Logisim's keyboard reads what is typed on the terminal (or piped into 
 
 ## Your own computer: the memory map (`beag_memory.txt`)
 
-The tools assume the memory of the course's BEAG (ROM 0x0000–0x0FFF, RAM 0x2000–0x2FFF, display
+The tools assume the memory of the BEAG in `circuits/` (ROM 0x0000–0x0FFF, RAM 0x2000–0x2FFF, display
 0x4000, keyboard 0x4001–0x4002). When you change the circuit – more ROM or RAM, devices of your own,
 a different address for the display – describe it in a file `beag_memory.txt` next to your
 program: beagasm, beagcc and beagsim find it there (or give it with `--memory FILE`) and say
@@ -101,8 +101,8 @@ python3 beagasm.py main.asm util.asm       # several files linked into one progr
 python3 beagasm.py prog.asm --memory my_beag.txt   # for a computer with its own memory map
 ```
 
-The syntax is that of the course's customasm files: `#include "beag.inc"` is accepted and
-ignored (the instruction set is built in), and the course's existing assembly programs assemble
+The syntax is that of the customasm files used in the videos: `#include "beag.inc"` is accepted and
+ignored (the instruction set is built in), and the assembly programs in `examples/` assemble
 to exactly the bytes customasm gives.
 
 ```
@@ -144,7 +144,7 @@ python3 beagcc.py prog.c -S                # only prog.asm
 python3 beagcc.py main.c util.c -o prog.mem
 python3 beagcc.py main.c fast.asm          # C and assembly files in one program
 python3 beagcc.py prog.c --run -i 'input\n'
-python3 beagcc.py --vn prog.c              # for a von Neumann BEAG (beag_von_neumann.circ, the A4 BEAG)
+python3 beagcc.py --vn prog.c              # for a von Neumann BEAG (beag_von_neumann.circ)
 python3 beagcc.py --no-andn-xor prog.c     # for the circuits shown in the videos (no andn and xor)
 ```
 
@@ -314,10 +314,10 @@ python3 tests/fuzz.py 200 --vn             # the same, compiled for a von Neuman
 
 Checked on 26 October 2026: all 53 tests pass in beagsim, both as they are (Harvard) and with
 `--vn` (data in ROM). The 16 C test programs give the same output in Logisim-evolution 5.0.0 on
-`beag_harvard.circ` (Harvard build) and, built with `--vn`, on `beag_von_neumann.circ` and the
-Assignment 4 BEAG. The random-program test agreed with the computer's C compiler on about 1000
+`beag_harvard.circ` (Harvard build) and, built with `--vn`, on `beag_von_neumann.circ` and on a
+von Neumann BEAG built from gates. The random-program test agreed with the computer's C compiler on about 1000
 programs, 150 of them built with `--vn` (except a few too big for the ROM). The memory-map tests run
-in beagsim only: they describe computers that have no Logisim circuit in the course.
+in beagsim only: they describe computers that have no Logisim circuit here.
 
 Run again on 29 November 2026 with Logisim-evolution-ucd 5.0.10: all 55 tests pass, and the 16 C test
 programs give the same output in Logisim on `beag_harvard.circ` and, built with `--vn`, on
@@ -325,10 +325,10 @@ programs give the same output in Logisim on `beag_harvard.circ` and, built with 
 
 ## Notes
 
-* Programs compiled by beagcc run on the Week 10 circuits and on a von Neumann BEAG with `jalr`,
-  such as the one built in Assignment 4. A computer built from gates (like your own) simulates
-  much more slowly in Logisim than the Week 10 circuits: give it time, or set the clock frequency
+* Programs compiled by beagcc run on the circuits in `circuits/` and on any von Neumann BEAG with `jalr`.
+  A computer built from gates (like your own) simulates
+  much more slowly in Logisim than those circuits: give it time, or set the clock frequency
   to the maximum.
 * The compiler's output is a readable example of how C maps onto the instruction set (stack
   frames, calling convention, loops, `switch`): compare `examples/backwards.c` with the
-  hand-written backwards printer of lecture 5.2.
+  hand-written backwards printer, `ex4_backwards.asm` in the repository's `examples/`.

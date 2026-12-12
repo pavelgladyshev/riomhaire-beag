@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""beagcc - C compiler for the BEAG teaching computer (COMP20020, UCD).
+"""beagcc - C compiler for the BEAG teaching computer.
 
 Usage:
     python3 beagcc.py hello.c                 # hello.mem (ROM image), hello.asm, hello.lst, hello.map
@@ -11,7 +11,7 @@ Usage:
     python3 beagcc.py prog.c --memory my.txt  # for a computer with its own memory map
 
 The memory map (ROM, RAM and devices) is read from beag_memory.txt next to the first source, or
-from --memory FILE; without one it is that of the course's BEAG (see beag_memory.py).
+from --memory FILE; without one it is that of the BEAG in circuits/ (see beag_memory.py).
 
 Files made next to the ROM image:
     .asm   the compiled C (C source lines are comments in it)
@@ -125,7 +125,7 @@ def build(sources, out, include_dirs=(), defines=(), stdlib=True, only_asm=False
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='C compiler for the BEAG computer (COMP20020).')
+    ap = argparse.ArgumentParser(description='C compiler for the BEAG computer.')
     ap.add_argument('sources', nargs='+', help='C files (.c) and assembly files (.asm, .s)')
     ap.add_argument('-o', '--output', help='the ROM image to write (default: first source with .mem)')
     ap.add_argument('-S', action='store_true', help='only compile the C files to assembly (.asm)')
@@ -138,7 +138,7 @@ def main(argv=None):
                     help='compile for (and with --run, simulate) a von Neumann BEAG: strings, const data and the '
                          'initial values of the variables are kept in the ROM, which lw can read there')
     ap.add_argument('--memory', help='the memory map of the computer (default: beag_memory.txt next to the '
-                                     'first source, else the course\'s BEAG)')
+                                     'first source, else that of the BEAG in circuits/)')
     ap.add_argument('--no-andn-xor', action='store_true',
                     help='do not use the andn and xor instructions, which the circuits shown in the videos '
                          '(circuits/as-in-videos) do not have: &, |, ^ and ~ are then done by slower routines')

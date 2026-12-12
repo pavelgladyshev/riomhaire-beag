@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""beagasm - assembler for the BEAG teaching computer (COMP20020, UCD).
+"""beagasm - assembler for the BEAG teaching computer.
 
 Usage:
     python3 beagasm.py prog.asm                 # writes prog.mem (Logisim ROM image)
     python3 beagasm.py prog.asm -l prog.lst     # also writes a listing
     python3 beagasm.py prog.asm -o out.mem -f hex
 
-The source syntax is that of the course's customasm files (beag.inc): the line
+The source syntax is that of the customasm files used in the videos (beag.inc): the line
 '#include "beag.inc"' is accepted and ignored, because the instruction set is built in.
 A program that assembles with customasm gives the same .mem file here.
 
@@ -58,7 +58,7 @@ LONG_JUMPS = {'jmp': None, 'jz': 'bz', 'jnz': 'bnz', 'jltz': 'bltz'}
 PSEUDO = ('li', 'b', 'nop')
 MNEMONICS = sorted(set(OPCODES) | set(LONG_JUMPS) | set(PSEUDO))
 
-# The banks of the course's circuits (12-bit ROM and RAM); a memory map file can describe others
+# The banks of the circuits in circuits/ (12-bit ROM and RAM); a memory map file can describe others
 BANKS = MemoryMap.default().bank_ranges()
 JUMP_REG = 7                         # register used by jmp/jz/jnz/jltz when they need the long form
 
@@ -1116,7 +1116,7 @@ def write_listing(a, f, title=None):
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(description='Assembler for the BEAG computer (COMP20020).')
+    ap = argparse.ArgumentParser(description='Assembler for the BEAG computer.')
     ap.add_argument('sources', nargs='+', help='assembly source files (.asm): several files are linked, '
                                                'the first one starting at address 0')
     ap.add_argument('-o', '--output', help='output file (default: first source name with .mem)')
@@ -1125,7 +1125,7 @@ def main(argv=None):
     ap.add_argument('-l', '--listing', help='also write a listing to this file ("-" for the screen)')
     ap.add_argument('-m', '--map', help='also write a memory map to this file ("-" for the screen)')
     ap.add_argument('--memory', help='the memory map of the computer (default: beag_memory.txt next to '
-                                     'the first source, else the course\'s BEAG)')
+                                     'the first source, else that of the BEAG in circuits/)')
     ap.add_argument('-s', '--symbols', action='store_true', help='print the label addresses')
     args = ap.parse_args(argv)
     try:
